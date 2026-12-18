@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+/* Theme toggle sets .dark on <html>; "system" follows prefers-color-scheme via lib/theme.ts. */
+@custom-variant dark (&:where(.dark, .dark *));

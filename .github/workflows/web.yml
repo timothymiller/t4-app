@@ -1,0 +1,44 @@
+name: Web
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['apps/web/**', 'packages/api/src/**', '.github/workflows/web.yml']
+  push:
+    branches: [master]
+    paths: ['apps/web/**', 'packages/api/src/**', '.github/workflows/web.yml']
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      deployments: write
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bun install --ignore-scripts
+        working-directory: .
+      - run: bun run check-types
+      - run: bun run test
+      - name: Build
+        run: bun run build
+        env:
+          PUBLIC_API_URL: ${{ secrets.PUBLIC_API_URL }}
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
+      - name: Publish to Cloudflare Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist/client --project-name=${{ secrets.CF_PROJECT_NAME }} --branch=main

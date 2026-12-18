@@ -1,0 +1,34 @@
+{
+  "name": "web",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit",
+    "deploy": "wrangler pages deploy dist/client --project-name t4-web"
+  },
+  "dependencies": {
+    "@solidjs/meta": "^2.0.0",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
+    "@supabase/supabase-js": "^2.120.1",
+    "@t4/api": "workspace:*",
+    "@trpc/client": "^10.43.2",
+    "solid-js": "^2.0.5",
+    "superjson": "1.13.3"
+  },
+  "devDependencies": {
+    "@solidjs/diagnostics": "^2.0.0",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "filesystem-routing": "0.5.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

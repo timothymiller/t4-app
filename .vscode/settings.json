@@ -40,7 +40,7 @@
     "**/cfImageLoader.js": false,
     "**/sw.js": false,
     "**/tamagui.css": false,
-    "apps/next/public/*.js": false,
+    "apps/web/dist": false,
     "**/expo-env.d.ts": false,
     "**/generate-tamagui-json.js": false,
     "apps/docs/public/*.js": false,

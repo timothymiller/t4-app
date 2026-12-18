@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://t4stack.com" target="_blank" rel="noopener noreferrer">
     <picture>
-      <img src="https://github.com/timothymiller/t4-app/blob/master/apps/next/public/t4-logo-large.png?raw=true" width="200" alt="Logo of Create T4 App">
+      <img src="https://github.com/timothymiller/t4-app/blob/master/apps/web/public/t4-logo-large.png?raw=true" width="200" alt="Logo of Create T4 App">
     </picture>
   </a>
 </p>
@@ -125,6 +125,11 @@ It provides a unified, opinionated, & minimalistic setup for quickly getting sta
 - 🧪 (Experimental) Desktop support via Tauri
 
 Build native apps for iOS, Android, macOS, Windows, and Linux using the same codebase.
+
+#### Web app on Solid 2 + Tailwind
+
+`apps/web` is a Solid 2 + Tailwind CSS 4 single-page app on Cloudflare Pages, calling the API through
+a type-safe tRPC client. See [apps/web/README.md](apps/web/README.md).
 
 #### Never worry about using XCode or Android Studio again
 
