@@ -1,0 +1,10 @@
+*.xcodeproj
+Config/Local.xcconfig
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output

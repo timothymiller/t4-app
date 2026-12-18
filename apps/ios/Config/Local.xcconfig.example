@@ -1,0 +1,5 @@
+// Copy to Local.xcconfig (git-ignored) and fill in.
+// T4_DEVELOPMENT_TEAM = ABCDE12345
+// T4_SUPABASE_URL = https:/$()/your-project.supabase.co
+// T4_SUPABASE_ANON_KEY = your-anon-key
+// T4_API_URL = http:/$()/192.168.1.10:8787

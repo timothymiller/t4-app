@@ -1,0 +1,6 @@
+#include "Base.xcconfig"
+
+// Deployed Cloudflare Worker (packages/api `bun run deploy`). Override in Local.xcconfig or CI.
+T4_API_URL = https:/$()/t4-api.example.workers.dev
+
+#include? "Local.xcconfig"

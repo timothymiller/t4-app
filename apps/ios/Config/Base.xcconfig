@@ -1,0 +1,9 @@
+// Shared build settings. Values here are read at runtime through Info.plist.
+// Note: "//" starts a comment in xcconfig, so URLs are written as http:/$()/host.
+
+// Apple Developer team used for signing. Set it in Config/Local.xcconfig.
+T4_DEVELOPMENT_TEAM =
+
+// Supabase project (Project Settings > API). Leave empty to run without auth.
+T4_SUPABASE_URL =
+T4_SUPABASE_ANON_KEY =

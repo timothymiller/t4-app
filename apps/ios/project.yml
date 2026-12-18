@@ -1,0 +1,82 @@
+name: T4App
+options:
+  bundleIdPrefix: com.t4
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: $(T4_DEVELOPMENT_TEAM)
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: "2.55.0"
+targets:
+  T4App:
+    type: application
+    platform: iOS
+    sources:
+      - path: T4App
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    dependencies:
+      - package: Supabase
+        product: Supabase
+    entitlements:
+      path: T4App/T4App.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+    info:
+      path: T4App/Info.plist
+      properties:
+        CFBundleDisplayName: T4 App
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.t4.app
+            CFBundleURLSchemes: [t4]
+        T4APIURL: $(T4_API_URL)
+        T4SupabaseURL: $(T4_SUPABASE_URL)
+        T4SupabaseAnonKey: $(T4_SUPABASE_ANON_KEY)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.t4.app
+        PRODUCT_NAME: T4App
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+  T4AppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [T4AppTests]
+    dependencies:
+      - target: T4App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.t4.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  T4App:
+    build:
+      targets:
+        T4App: all
+        T4AppTests: [test]
+    test:
+      targets: [T4AppTests]

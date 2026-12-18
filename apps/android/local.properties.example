@@ -1,0 +1,10 @@
+# Copy to local.properties (git-ignored). sdk.dir is written by Android Studio.
+# T4_SUPABASE_URL=https://your-project.supabase.co
+# T4_SUPABASE_ANON_KEY=your-anon-key
+# T4_API_URL_DEBUG=http://192.168.1.10:8787
+# T4_API_URL=https://t4-api.your-account.workers.dev
+# Release signing (upload key for Play App Signing):
+# T4_UPLOAD_STORE_FILE=/absolute/path/upload.jks
+# T4_UPLOAD_STORE_PASSWORD=
+# T4_UPLOAD_KEY_ALIAS=upload
+# T4_UPLOAD_KEY_PASSWORD=

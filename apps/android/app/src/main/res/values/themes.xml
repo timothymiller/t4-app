@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.T4" parent="android:Theme.Material.Light.NoActionBar" />
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

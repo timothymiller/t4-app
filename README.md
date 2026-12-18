@@ -126,6 +126,12 @@ It provides a unified, opinionated, & minimalistic setup for quickly getting sta
 
 Build native apps for iOS, Android, macOS, Windows, and Linux using the same codebase.
 
+#### Fully native iOS & Android apps
+
+Alongside the Expo app, `apps/ios` (SwiftUI) and `apps/android` (Kotlin, Jetpack Compose) are
+native clients of the same API. See [apps/ios/README.md](apps/ios/README.md) and
+[apps/android/README.md](apps/android/README.md).
+
 #### Never worry about using XCode or Android Studio again
 
 <p align="left">

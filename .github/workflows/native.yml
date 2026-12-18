@@ -1,0 +1,46 @@
+name: Native apps
+
+on:
+  push:
+    branches: [master]
+    paths: ['apps/ios/**', 'apps/android/**', '.github/workflows/native.yml']
+  pull_request:
+    paths: ['apps/ios/**', 'apps/android/**', '.github/workflows/native.yml']
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android 37.1 platform
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
+      - name: Build, unit test, release bundle
+        run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:bundleRelease --console=plain
+
+  ios:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: apps/ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build and unit test
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for r in d.values() for x in r if x['name'].startswith('iPhone')))")
+          xcodebuild test -project T4App.xcodeproj -scheme T4App \
+            -destination "id=$DEVICE" -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO | tail -40

@@ -1,0 +1,7 @@
+#include "Base.xcconfig"
+
+// Local API from `bun api` (wrangler dev). The simulator shares the Mac's localhost.
+// On a physical device, override with your Mac's LAN IP in Local.xcconfig.
+T4_API_URL = http:/$()/localhost:8787
+
+#include? "Local.xcconfig"

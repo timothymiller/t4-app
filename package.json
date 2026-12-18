@@ -32,7 +32,11 @@
     "deps:fix": "manypkg fix",
     "deps:update": "bun x npm-check-updates -ui -ws",
     "postinstall": "bun run build && bun ./.github/scripts/env.ts && bun check-deps && bun format",
-    "clean": "git clean -xdf node_modules && rm -f bun.lockb && rm -rf ./apps/next/.next && rm -rf ./apps/next/.tamagui && rm -rf ./apps/next/node_modules && rm -rf ./packages/ui/dist"
+    "clean": "git clean -xdf node_modules && rm -f bun.lockb && rm -rf ./apps/next/.next && rm -rf ./apps/next/.tamagui && rm -rf ./apps/next/node_modules && rm -rf ./packages/ui/dist",
+    "ios:native": "cd apps/ios && xcodegen generate && open T4App.xcodeproj",
+    "android:native": "cd apps/android && ./gradlew :app:installDebug",
+    "build:ios:native": "cd apps/ios && xcodegen generate && xcodebuild -project T4App.xcodeproj -scheme T4App -configuration Release -destination generic/platform=iOS archive -archivePath build/T4App.xcarchive",
+    "build:android:native": "cd apps/android && ./gradlew :app:bundleRelease"
   },
   "workspaces": ["apps/*", "packages/*"],
   "dependencies": {
