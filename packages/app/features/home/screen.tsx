@@ -79,7 +79,7 @@ export function HomeScreen() {
         </Paragraph>
 
         <XStack gap='$5'>
-          <Button onPress={() => Linking.openURL('https://t4stack.com/')}>Learn More...</Button>
+          <Button onPress={() => Linking.openURL('https://t4stack.com/?ref=app')}>Learn More...</Button>
           <ThemeToggle />
         </XStack>
 

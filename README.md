@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://t4stack.com" target="_blank" rel="noopener noreferrer">
+  <a href="https://t4stack.com/?ref=oss" target="_blank" rel="noopener noreferrer">
     <picture>
       <img src="https://github.com/timothymiller/t4-app/blob/master/apps/next/public/t4-logo-large.png?raw=true" width="200" alt="Logo of Create T4 App">
     </picture>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  Get started with the <a rel="noopener noreferrer" target="_blank" href="https://t4stack.com">T4 Stack</a> by running <code>bun create t4-app</code>
+  Get started with the <a rel="noopener noreferrer" target="_blank" href="https://t4stack.com/?ref=oss">T4 Stack</a> by running <code>bun create t4-app</code>
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@ Easy integration with **Cloudflare** services, such as R2 & D1 enable developers
 
 Ship it today and witness **6 second package install** times & **30 second backend deployments**.
 
-👉 Further documentation can be found on the [T4 Stack website](https://t4stack.com). 👈
+👉 Further documentation can be found on the [T4 Stack website](https://t4stack.com/?ref=oss). 👈
 
 <br>
 <p align="center">
